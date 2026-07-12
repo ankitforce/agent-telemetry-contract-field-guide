@@ -1,0 +1,28 @@
+{
+  "name": "Agent Telemetry Contract Field Guide",
+  "canonical_article_url": "https://ankitkumar3514.substack.com/p/agent-telemetry-contract",
+  "public_repo_url": "https://github.com/ankitforce/agent-telemetry-contract-field-guide",
+  "read_order": [
+    "README.md",
+    "docs/agent-telemetry-contract.md",
+    "checklists/agent-telemetry-review.md",
+    "schemas/agent-session.schema.json",
+    "templates/agent-session.example.json",
+    "sources.md"
+  ],
+  "allowed_tasks": [
+    "draft_agent_telemetry_contract",
+    "create_agent_session_record",
+    "review_permission_boundary",
+    "summarize_rollout_gaps"
+  ],
+  "excluded_data": [
+    "secrets",
+    "cookies",
+    "tokens",
+    "private_keys",
+    "subscriber_data",
+    "unrelated_browser_history",
+    "raw_private_notes"
+  ]
+}

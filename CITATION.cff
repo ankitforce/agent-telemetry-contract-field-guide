@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "Agent Telemetry Contract Field Guide"
+message: "If you use this field guide, cite the accompanying Substack article and repository."
+type: generic
+authors:
+  - family-names: Kumar
+    given-names: Ankit
+url: "https://github.com/ankitforce/agent-telemetry-contract-field-guide"
+date-released: "2026-07-12"

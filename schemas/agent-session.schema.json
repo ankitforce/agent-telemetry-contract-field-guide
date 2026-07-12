@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ankitforce/agent-telemetry-contract-field-guide/schemas/agent-session.schema.json",
+  "title": "Agent Session Telemetry Record",
+  "type": "object",
+  "required": [
+    "session_id",
+    "recorded_at",
+    "intent",
+    "permission_boundary",
+    "evidence",
+    "actions",
+    "human_decision"
+  ],
+  "properties": {
+    "session_id": { "type": "string" },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "workflow": { "type": "string" },
+    "intent": { "type": "string" },
+    "permission_boundary": {
+      "type": "object",
+      "properties": {
+        "read": { "type": "array", "items": { "type": "string" } },
+        "write": { "type": "array", "items": { "type": "string" } },
+        "execute": { "type": "array", "items": { "type": "string" } },
+        "send_or_publish": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "tools_used": { "type": "array", "items": { "type": "string" } },
+    "data_touched": { "type": "array", "items": { "type": "string" } },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "description"],
+        "properties": {
+          "type": { "type": "string" },
+          "description": { "type": "string" },
+          "uri": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "state_change"],
+        "properties": {
+          "description": { "type": "string" },
+          "state_change": { "type": "boolean" },
+          "approval_required": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "human_decision": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["approved", "edited", "rejected", "reversed", "pending", "unknown"]
+        },
+        "owner": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "excluded_data": { "type": "array", "items": { "type": "string" } },
+    "retention": { "type": "string" }
+  },
+  "additionalProperties": false
+}
